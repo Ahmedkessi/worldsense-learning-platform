@@ -6,7 +6,6 @@ const cache = new Map();
 
 export async function fetchCountryVideo(countryName, category = "travel", hint = "") {
   const key = `${countryName}|${category}`;
-  console.log('🚀 ~ key:', key);
   if (cache.has(key)) return cache.get(key);
   try {
     const url = `${API_BASE}/api/youtube?country=${encodeURIComponent(countryName)}&category=${encodeURIComponent(category)}&q=${encodeURIComponent(hint)}`;
