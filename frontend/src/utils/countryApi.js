@@ -5,7 +5,6 @@ const V5 = "https://api.restcountries.com/countries/v5";
 //const V31 = "https://restcountries.com/v3.1";
 const V5_KEY = import.meta.env.VITE_RESTCOUNTRIES_KEY;
 const GEONAMES_USER = import.meta.env.VITE_GEONAMES_USER || "ahmedkessi";
-const UNSPLASH_KEY = import.meta.env.VITE_UNSPLASH_KEY;
 
 /* ---------- tiny utils ---------- */
 const get = (o, path) => path.split(".").reduce((a, k) => (a == null ? undefined : a[k]), o);
@@ -35,7 +34,6 @@ async function fetchJson(url, opts) {
 
 //const v5Headers = () => ({ Authorization: `Bearer ${V5_KEY}` });
 const v5Headers = () => {
-    console.log('🚀 ~ V5_KEY:', V5_KEY);
   if (!V5_KEY) {
     throw new Error(
       "Missing VITE_RESTCOUNTRIES_KEY. Check your environment variables."
@@ -313,25 +311,45 @@ export async function fetchWiki(title, signal) {
 }
 
 /* ---------- Unsplash ---------- */
+// export async function fetchPhotos(query, signal) {
+//   if (!UNSPLASH_KEY) {
+//     const e = new Error("Photos need an Unsplash key. Add VITE_UNSPLASH_KEY to your .env file.");
+//     e.code = "NO_KEY";
+//     throw e;
+//   }
+//   const url = `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&per_page=14&orientation=landscape&content_filter=high`;
+//   const json = await fetchJson(url, { headers: { Authorization: `Client-ID ${UNSPLASH_KEY}` }, signal });
+//   const utm = "utm_source=worldsense&utm_medium=referral";
+//   return (json.results || []).map((p) => ({
+//     id: p.id,
+//     src: p.urls?.regular,
+//     thumb: p.urls?.small,
+//     alt: p.alt_description || p.description || query,
+//     author: p.user?.name || "Unknown",
+//     authorUrl: p.user?.links?.html ? `${p.user.links.html}?${utm}` : "https://unsplash.com",
+//     link: p.links?.html ? `${p.links.html}?${utm}` : "https://unsplash.com",
+//   }));
+// }
+
+/* ---------- Unsplash Photos ---------- */
+
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+
 export async function fetchPhotos(query, signal) {
-  if (!UNSPLASH_KEY) {
-    const e = new Error("Photos need an Unsplash key. Add VITE_UNSPLASH_KEY to your .env file.");
-    e.code = "NO_KEY";
-    throw e;
+  const url = `${API_BASE_URL}/api/photos?query=${encodeURIComponent(query)}`;
+
+  const response = await fetch(url, { signal });
+
+  const json = await response.json();
+
+  if (!response.ok) {
+    throw new Error(json.error || "Failed to load photos.");
   }
-  const url = `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&per_page=14&orientation=landscape&content_filter=high`;
-  const json = await fetchJson(url, { headers: { Authorization: `Client-ID ${UNSPLASH_KEY}` }, signal });
-  const utm = "utm_source=worldsense&utm_medium=referral";
-  return (json.results || []).map((p) => ({
-    id: p.id,
-    src: p.urls?.regular,
-    thumb: p.urls?.small,
-    alt: p.alt_description || p.description || query,
-    author: p.user?.name || "Unknown",
-    authorUrl: p.user?.links?.html ? `${p.user.links.html}?${utm}` : "https://unsplash.com",
-    link: p.links?.html ? `${p.links.html}?${utm}` : "https://unsplash.com",
-  }));
+
+  return json.results || [];
 }
+
 
 /* ---------- exchange rates (free, no key) ---------- */
 let ratesCache = { at: 0, rates: null };
