@@ -35,6 +35,7 @@ async function fetchJson(url, opts) {
 
 //const v5Headers = () => ({ Authorization: `Bearer ${V5_KEY}` });
 const v5Headers = () => {
+    console.log('🚀 ~ V5_KEY:', V5_KEY);
   if (!V5_KEY) {
     throw new Error(
       "Missing VITE_RESTCOUNTRIES_KEY. Check your environment variables."
