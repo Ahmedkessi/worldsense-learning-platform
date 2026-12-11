@@ -67,7 +67,7 @@ function AppRouter() {
             
             <Route path="/Profile" element={<QuizProfile />} />
 
-            <Route path="About&Developer" element={<About_Developer />} />
+            <Route path="/about" element={<About_Developer />} />
             </>}
             <Route
               path="*"

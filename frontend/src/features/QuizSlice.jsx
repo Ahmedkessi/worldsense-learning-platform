@@ -3,30 +3,30 @@ import { ACHIEVEMENTS } from "./achievementsConfig";
 
 
 export const initialState = {
-  loggedIn: false,
+   loggedIn: false,
 
-  profile: {
-    avatar: "",
-    username: "",
-    password: "",
+   profile: {
+      avatar: "",
+      username: "",
+      password: "",
    },
-  createdAt: null,
+   createdAt: null,
 
-  progress: {
-    level: 1,
-    xp: 0,
-    streak: 0,
-    lastActiveDate: null,
-  },
+   progress: {
+      level: 1,
+      xp: 0,
+      streak: 0,
+      lastActiveDate: null,
+   },
 
-  stats: {
-    quizzesPlayed: 0,
-    correctAnswers: 0,
-    wrongAnswers: 0,
-    accuracy: 0,
-    points: 0,
-    countriesLearned: 0,
-  },
+   stats: {
+      quizzesPlayed: 0,
+      correctAnswers: 0,
+      wrongAnswers: 0,
+      accuracy: 0,
+      points: 0,
+      countriesLearned: 0,
+   },
 
    daily: {
       date: null,
@@ -59,7 +59,7 @@ const QuizSlice = createSlice({
       updateProfile: {
          prepare(avatar, password) {
             return {
-               payload: {avatar, password}
+               payload: { avatar, password }
             }
          },
          reducer(state, action) {
@@ -69,9 +69,10 @@ const QuizSlice = createSlice({
       },
 
       reset(state) {
-         return {...initialState, 
-            profile: state.profile, 
-            loggedIn: true, 
+         return {
+            ...initialState,
+            profile: state.profile,
+            loggedIn: true,
             createdAt: state.createdAt,
             favouriteCountries: state.favouriteCountries,
             lessonQuizCompleted: state.lessonQuizCompleted,
@@ -79,14 +80,14 @@ const QuizSlice = createSlice({
          }
       },
 
-      logout(state){
+      logout(state) {
          state.loggedIn = false;
       },
 
 
-      addFavouriteCountry(state, action){ 
+      addFavouriteCountry(state, action) {
          const newCountry = action.payload;
-         state.favouriteCountries = [...state.favouriteCountries, newCountry ]
+         state.favouriteCountries = [...state.favouriteCountries, newCountry]
       },
 
       deleteFavCountry(state, action) {
@@ -96,7 +97,7 @@ const QuizSlice = createSlice({
 
       addToLearning(state, action) {
          const fav = JSON.parse(JSON.stringify(state.favouriteCountries))
-         const updatedFav = fav.map(c => c.id === action.payload ? { ...c, status: "readyToLearn" } : c );
+         const updatedFav = fav.map(c => c.id === action.payload ? { ...c, status: "readyToLearn" } : c);
          state.favouriteCountries = updatedFav;
       },
 
@@ -111,20 +112,20 @@ const QuizSlice = createSlice({
 
          reducer(state, action) {
             const fav = JSON.parse(JSON.stringify(state.favouriteCountries))
-            const updatedFav = fav.map(c => c.id === action.payload.id ? { ...c, status: "learned", accuracy: action.payload.accuracy, score: action.payload.score } : c );
+            const updatedFav = fav.map(c => c.id === action.payload.id ? { ...c, status: "learned", accuracy: action.payload.accuracy, score: action.payload.score } : c);
             state.favouriteCountries = updatedFav;
             state.lessonQuizCompleted = state.lessonQuizCompleted + 1;
             state.notifications.push({
-                  type: "master country",
-                  message: "🔥 You mastered new country. +10 XP",
-                  createdAt: Date.now(),
-                  read: false,
-               });
+               type: "master country",
+               message: "🔥 You mastered new country. +10 XP",
+               createdAt: Date.now(),
+               read: false,
+            });
 
             const XP_PER_LEVEL = 100;
             state.progress.xp = state.progress.xp + 10;
             const levelUp = state?.progress?.xp >= (state?.progress?.level * XP_PER_LEVEL);
-            
+
             levelUp && state.progress.level++
          }
       },
@@ -133,7 +134,7 @@ const QuizSlice = createSlice({
       quizCompleted: {
          prepare(xp, points, correct, wrong) {
             return {
-               payload: {xp, points, correct, wrong}
+               payload: { xp, points, correct, wrong }
             }
          },
 
@@ -149,15 +150,15 @@ const QuizSlice = createSlice({
             const accuracy = Math.round((newCorrect / newTotal) * 100);
             const XP_PER_LEVEL = 100;
 
-            if(state?.stats){
-               state.stats.quizzesPlayed= state.stats.quizzesPlayed + 1;
-               state.stats.correctAnswers= newCorrect;
-               state.stats.wrongAnswers= newWrong;
-               state.stats.accuracy= accuracy; 
+            if (state?.stats) {
+               state.stats.quizzesPlayed = state.stats.quizzesPlayed + 1;
+               state.stats.correctAnswers = newCorrect;
+               state.stats.wrongAnswers = newWrong;
+               state.stats.accuracy = accuracy;
                state.stats.points += action.payload.points;
             }
-       //     state.stats.countriesLearned= state.stats.countriesLearned;
-            if(state?.progress) state.progress.xp += action.payload.xp;
+            //     state.stats.countriesLearned= state.stats.countriesLearned;
+            if (state?.progress) state.progress.xp += action.payload.xp;
 
             const levelUp = state?.progress?.xp >= state?.progress?.level * XP_PER_LEVEL;
             levelUp && state.progress.level++
@@ -166,7 +167,7 @@ const QuizSlice = createSlice({
 
             const today = new Date().toISOString().split("T")[0];
 
-            if(state?.progress){
+            if (state?.progress) {
                if (!state.progress.lastActiveDate) {
                   state.progress.streak = 1;
                }
@@ -185,7 +186,7 @@ const QuizSlice = createSlice({
                }
             }
 
-            if(state?.progress) state.progress.lastActiveDate = today;
+            if (state?.progress) state.progress.lastActiveDate = today;
 
 
             const newAchievements = ACHIEVEMENTS.filter(a =>
@@ -202,19 +203,19 @@ const QuizSlice = createSlice({
                   read: false,
                   createdAt: Date.now(),
                });
-            }); 
+            });
 
 
 
-            if(!state?.daily) return
+            if (!state?.daily) return
             if (state?.daily?.date !== today) {
                state.daily.date = today;
                state.daily.gamesPlayedToday = 0;
                state.daily.rewardClaimed = false;
             }
-            if(state.daily.date === today) state.daily.gamesPlayedToday += 1;
-            
-            if(state?.daily.gamesPlayedToday >= 3 && !state.daily.rewardClaimed){
+            if (state.daily.date === today) state.daily.gamesPlayedToday += 1;
+
+            if (state?.daily.gamesPlayedToday >= 3 && !state.daily.rewardClaimed) {
                state.progress.xp += 30;
                state.daily.rewardClaimed = true;
 
@@ -224,41 +225,51 @@ const QuizSlice = createSlice({
                   createdAt: Date.now(),
                   read: false,
                });
-            }            
+            }
          }
-      },    
+      },
 
       learn(state, action) {
-            const XP_PER_LEVEL = 100;
-            state.progress.xp = state.progress.xp + action.payload;
-            const levelUp = state?.progress?.xp >= (state?.progress?.level * XP_PER_LEVEL);
-            
-            levelUp && state.progress.level++
+         const XP_PER_LEVEL = 100;
+         state.progress.xp = state.progress.xp + action.payload;
+         const levelUp = state?.progress?.xp >= (state?.progress?.level * XP_PER_LEVEL);
 
-            state.notifications.push({
-                  type: "master country",
-                  message: "🔥 You mastered new 5 countries. +30 XP",
-                  createdAt: Date.now(),
-                  read: false,
-               });
+         levelUp && state.progress.level++
+
+         state.notifications.push({
+            type: "master country",
+            message: "🔥 You mastered new 5 countries. +30 XP",
+            createdAt: Date.now(),
+            read: false,
+         });
       },
 
       readNotification(state, action) {
-         return{
+         return {
             ...state,
-               notifications: action.payload,
+            notifications: action.payload,
          }
-      }
+      },
+
+      updateFavCountry(state, action) {
+         const { id, patch } = action.payload;
+         const i = state.favouriteCountries.findIndex((c) => c.id === id);
+         if (i !== -1) state.favouriteCountries[i] = { ...state.favouriteCountries[i], ...patch };
+      },
    }
 })
 
 
 
 
-export const { signIn, logIn, updateProfile, reset, logout, 
-               loadUser, quizCompleted, addFavouriteCountry, 
-               learn, readNotification, deleteFavCountry, addToLearning,
-               addToLearned } = QuizSlice.actions;
+
+
+
+
+export const { signIn, logIn, updateProfile, reset, logout,
+   loadUser, quizCompleted, addFavouriteCountry,
+   learn, readNotification, deleteFavCountry, updateFavCountry, addToLearning,
+   addToLearned } = QuizSlice.actions;
 export default QuizSlice.reducer;
 
 

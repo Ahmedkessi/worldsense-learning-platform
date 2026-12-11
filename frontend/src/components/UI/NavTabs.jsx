@@ -16,8 +16,8 @@ function NavTabs({ setIsOpen }) {
         <li>Quiz</li>
       </NavLink>
 
-      <NavLink to="/Profile" onClick={() => setIsOpen(false)}>
-        <li>Profile</li>
+      <NavLink to="/about" onClick={() => setIsOpen(false)}>
+        <li>About</li>
       </NavLink>
     </ul>
   );

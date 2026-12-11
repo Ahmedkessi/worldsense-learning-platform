@@ -1,5 +1,142 @@
 
+/* ==========================================
+   WORLDSENSE — GLOBAL STYLES
+   Fixed Dark Theme
+========================================== */
+
+/* Leaflet */
 @import "leaflet/dist/leaflet.css";
+
+/* Tailwind */
+@import "tailwindcss";
+
+/* ==========================================
+   ROOT THEME
+========================================== */
+
+:root {
+  color-scheme: dark;
+
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* WorldSense colors */
+  --ws-bg-primary: #121212;
+  --ws-bg-secondary: #1a1a1a;
+  --ws-bg-card: #202020;
+
+  --ws-text-primary: rgba(255, 255, 255, 0.87);
+  --ws-text-secondary: #a0a0a0;
+
+  --ws-border: #333333;
+  --ws-accent: #38bdf8;
+
+  background-color: var(--ws-bg-primary);
+  color: var(--ws-text-primary);
+}
+
+/* ==========================================
+   GLOBAL RESET
+========================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background-color: var(--ws-bg-primary);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+
+  font-family: Inter, system-ui, sans-serif !important;
+  font-weight: 500;
+
+  background-color: var(--ws-bg-primary);
+  color: var(--ws-text-primary);
+}
+
+#root {
+  min-height: 100vh;
+  background-color: var(--ws-bg-primary);
+  color: var(--ws-text-primary);
+}
+
+/* ==========================================
+   APP CONTAINER
+========================================== */
+
+.app-container {
+  width: 100%;
+  max-width: 2000px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: var(--ws-bg-primary);
+}
+
+/* ==========================================
+   INTERACTIVE ELEMENTS
+========================================== */
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+button:focus,
+button:focus-visible {
+  outline: none;
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+  width: 0;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+.load {
+  animation: load 1s linear infinite;
+}
+
+@keyframes load {
+  to {
+    rotate: 370deg;
+  }
+}
+
+/* ==========================================
+   MEDIA
+========================================== */
+
+img,
+video {
+  max-width: 100%;
+}
+
+
+
+/* @import "leaflet/dist/leaflet.css";
 @import "https://unpkg.com/leaflet@1.9.3/dist/leaflet.css";
 
 @import "tailwindcss";
@@ -37,9 +174,11 @@
     color: #213547;
     background-color: #ffffff;
   }
+
   a:hover {
     color: #747bff;
   }
+
   button {
     background-color: #f9f9f9;
   }
@@ -59,13 +198,13 @@ body {
 
 
 .load {
-    animation: load 1s linear infinite;
+  animation: load 1s linear infinite;
 }
 
 @keyframes load {
-    to {
-        rotate: 370deg;
-    }
+  to {
+    rotate: 370deg;
+  }
 }
 
 button {
@@ -74,8 +213,8 @@ button {
 
 button:focus,
 button:focus-visible {
-  outline:none;
-}
+  outline: none;
+} 
 
 
 /*
@@ -120,4 +259,3 @@ button:focus-visible {
   outline:none;
 }
   */
-
