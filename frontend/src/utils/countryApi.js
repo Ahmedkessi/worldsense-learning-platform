@@ -4,7 +4,7 @@ import { toArray, density } from "./helpers";
 const V5 = "https://api.restcountries.com/countries/v5";
 const V31 = "https://restcountries.com/v3.1";
 const V5_KEY = import.meta.env.VITE_RESTCOUNTRIES_KEY;
-const GEONAMES_USER = import.meta.env.VITE_GEONAMES_USER || "ahmed Osman";
+const GEONAMES_USER = import.meta.env.VITE_GEONAMES_USER || "ahmedkessi";
 const UNSPLASH_KEY = import.meta.env.VITE_UNSPLASH_KEY;
 
 /* ---------- tiny utils ---------- */
