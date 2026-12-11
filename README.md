@@ -1,126 +1,197 @@
 # 🌍 WorldSense
 
-**WorldSense** is a modern web application designed to make learning about countries engaging, interactive, and enjoyable through real-time data, media, and gamified experiences.
+**WorldSense** is an interactive country-learning platform designed to make discovering the world engaging, educational, and enjoyable through real-time information, multimedia content, and gamified learning experiences.
+
+Explore countries, discover new places, learn interesting facts, and track your progress — all in one place.
 
 ---
 
 ## 🚀 Live Demo
 
-👉 https://worldsense.netlify.app
+🌐 **[Explore WorldSense](https://worldsense.netlify.app/)**
 
 ---
 
 ## 📌 Overview
 
-WorldSense allows users to:
+WorldSense provides an interactive way to explore countries and expand geographical knowledge.
 
-* Discover countries using geolocation
-* Learn key information (capital, language, etc.)
-* Explore real-time weather data
-* View country images and travel videos
-* Save and manage favorite countries
-* Track learning progress
-* Take interactive quizzes
+With WorldSense, users can:
+
+- 🌍 Discover countries through geolocation, search, and an interactive map.
+- 🏛️ Explore important country information, including capitals and languages.
+- 🌤️ Access weather information.
+- 📸 Discover country images and photography.
+- 🎥 Watch travel and educational videos.
+- ⭐ Save favorite countries and add personal notes.
+- 🧠 Test their knowledge through interactive quizzes.
+- 📈 Track learning progress, XP, and daily streaks.
 
 ---
 
 ## ✨ Features
 
-### 🌐 Home Page
+### 🌐 Interactive Country Explorer
 
-* Detects user location, search, and map interaction
-* Displays:
-
-  * Country information
-  * Weather data
-  * Images (Unsplash API)
-  * Travel videos (YouTube API)
-* Handles loading and error states
-
----
+- Detects the user's location.
+- Search for countries around the world.
+- Explore countries through an interactive map.
+- Displays essential geographical and country information.
+- Provides weather information.
+- Displays country-related images and YouTube videos.
+- Includes loading and error handling.
 
 ### ⭐ Favorites System
 
-* Save countries with:
+Users can save and organize their favorite countries.
 
-  * Visited status
-  * Personal notes
-* Search, sort, and manage saved data
+Features include:
 
----
+- Mark countries as visited.
+- Add personal notes.
+- Search saved countries.
+- Sort and manage favorites.
 
-### 🧠 Quiz System
+### 🧠 Interactive Quiz System
 
-* User authentication (currently localStorage-based)
-* Quiz dashboard with:
+A gamified learning experience designed to make geography more engaging.
 
-  * XP points
-  * Daily streak
-  * Learning progress
-* Multiple categories and difficulty levels
+Features include:
 
----
+- Multiple quiz categories.
+- Different difficulty levels.
+- XP points and user levels.
+- Daily learning streaks.
+- Quiz performance tracking.
+- Learning progress dashboard.
 
 ### 📚 Learning System
 
-* Structured flow:
+A structured learning progression that helps users track their knowledge.
 
-  * Not Learned → Learning → Learned
-* Quiz-based progression with accuracy requirement
+Learning stages:
+
+1. Not Learned
+2. Learning
+3. Learned
+
+Quiz-based progression helps users advance as they demonstrate their understanding.
+
+### 👤 Profile & Statistics
+
+Users can monitor their learning activity through:
+
+- Current level and XP.
+- Quiz performance.
+- Accuracy tracking.
+- Learning progress.
+- Activity insights.
 
 ---
 
-### 👤 Profile & Stats
+## 🛠️ Tech Stack
 
-* User level and XP
-* Quiz performance
-* Accuracy tracking
-* Activity insights
+### Frontend
+
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- Tailwind CSS
+- Vite
+
+### Backend
+
+- Cloudflare Workers
+- JavaScript
+- REST API architecture
+
+### APIs & External Services
+
+- Country data API
+- Weather API
+- Unsplash API — country photography.
+- YouTube Data API — travel and educational videos.
+
+### Deployment & Hosting
+
+- Netlify — frontend hosting.
+- Cloudflare Workers — backend API hosting.
+- GitHub — source code and version control.
 
 ---
 
-## 🧩 Tech Stack
+## 🏗️ Backend Architecture
 
-* HTML, CSS, JavaScript
-* React.js
-* REST APIs:
+WorldSense uses Cloudflare Workers as its backend API layer.
 
-  * Countries
-  * Weather
-  * Unsplash
-  * YouTube
+The backend currently handles requests for external media services, keeping API credentials out of the frontend.
+
+**Available endpoints:**
+
+| Endpoint | Description |
+|---|---|
+| `/` | Backend health check |
+| `/api/youtube` | Retrieves country-related YouTube videos |
+| `/api/photos` | Retrieves country-related images from Unsplash |
+
+### Backend Features
+
+- Secure API key management using Cloudflare environment secrets.
+- CORS configuration.
+- Response caching to reduce unnecessary API requests.
+- Error handling and API response management.
+- Local development using Wrangler.
 
 ---
 
 ## ⚠️ Current Limitations
 
-* Authentication is client-side (localStorage)
-* No backend integration yet
-* Limited scalability in current version
+WorldSense is still evolving. Some current limitations include:
+
+- Authentication is currently client-side using localStorage.
+- User information and learning progress are not yet backed by a dedicated database.
+- No complete server-side user authentication system.
+- Some features may require further optimization for larger numbers of users.
 
 ---
 
-## 📈 Roadmap
+## 🗺️ Roadmap
 
-* Backend integration
-* Secure authentication system
-* Performance improvements
-* Enhanced user experience
+Future development goals include:
+
+- [ ] Implement secure user authentication.
+- [ ] Integrate a database for persistent user information.
+- [ ] Synchronize favorites and learning progress across devices.
+- [ ] Improve performance and API efficiency.
+- [ ] Expand quiz categories and learning content.
+- [ ] Improve accessibility and responsive design.
+- [ ] Introduce additional interactive learning features.
 
 ---
 
-## 📬 Contact
+## 📬 Contact & Developer
 
-GitHub: https://github.com/Ahmedkessi
+**Developer:** Ahmed Osman
+
+- GitHub: [@Ahmedkessi](https://github.com/Ahmedkessi)
+- Project Repository: [WorldSense](https://github.com/Ahmedkessi/worldsense-learning-platform)
 
 ---
 
 ## ⭐ Support
 
-If you like the project, consider giving it a star ⭐
+If you find WorldSense interesting or useful, consider giving the repository a ⭐ on GitHub.
+
+Your support helps the project grow!
 
 ---
 
-## 🧠 Note
+## 🧠 Project Vision
 
-This project is actively evolving as part of a long-term development journey.
+WorldSense is an ongoing project built around one simple idea:
+
+**Learning about the world should be an experience, not just memorizing facts.**
+
+The goal is to transform geographical learning into an interactive experience where exploration, knowledge, and technology come together.
+
