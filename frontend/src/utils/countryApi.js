@@ -2,7 +2,7 @@
 import { toArray, density } from "./helpers";
 
 const V5 = "https://api.restcountries.com/countries/v5";
-const V31 = "https://restcountries.com/v3.1";
+//const V31 = "https://restcountries.com/v3.1";
 const V5_KEY = import.meta.env.VITE_RESTCOUNTRIES_KEY;
 const GEONAMES_USER = import.meta.env.VITE_GEONAMES_USER || "ahmedkessi";
 const UNSPLASH_KEY = import.meta.env.VITE_UNSPLASH_KEY;
@@ -32,7 +32,19 @@ async function fetchJson(url, opts) {
   }
   return res.json();
 }
-const v5Headers = () => ({ Authorization: `Bearer ${V5_KEY}` });
+
+//const v5Headers = () => ({ Authorization: `Bearer ${V5_KEY}` });
+const v5Headers = () => {
+  if (!V5_KEY) {
+    throw new Error(
+      "Missing VITE_RESTCOUNTRIES_KEY. Check your environment variables."
+    );
+  }
+
+  return {
+    Authorization: `Bearer ${V5_KEY}`,
+  };
+};
 
 /* ---------- normalisation: v5 AND v3.1 -> one internal shape ---------- */
 function finalize(c) {
@@ -109,46 +121,76 @@ export function normalizeCountry(raw) {
 const isEmpty = (v) => v == null || v === "" || (Array.isArray(v) && !v.length);
 
 /** If v5 lacked fields we could not map, fill the gaps from the public v3.1 record. */
+// export async function enrichCountry(c, signal) {
+//   if (!c?.cca3) return c;
+//   const missing = !c.population || !c.capital.length || !c.currencies.length || !c.languages.length || !c.latlng;
+//   if (!missing) return c;
+//   try {
+//     const json = await fetchJson(`${V31}/alpha/${c.cca3}`, { signal });
+//     const alt = normalizeCountry(Array.isArray(json) ? json[0] : json);
+//     if (!alt) return c;
+//     const merged = { ...alt };
+//     Object.entries(c).forEach(([k, v]) => { if (!isEmpty(v)) merged[k] = v; });
+//     return finalize(merged);
+//   } catch (e) {
+//     if (e.name === "AbortError") throw e;
+//     return c;
+//   }
+// }
 export async function enrichCountry(c, signal) {
-  if (!c?.cca3) return c;
-  const missing = !c.population || !c.capital.length || !c.currencies.length || !c.languages.length || !c.latlng;
-  if (!missing) return c;
-  try {
-    const json = await fetchJson(`${V31}/alpha/${c.cca3}`, { signal });
-    const alt = normalizeCountry(Array.isArray(json) ? json[0] : json);
-    if (!alt) return c;
-    const merged = { ...alt };
-    Object.entries(c).forEach(([k, v]) => { if (!isEmpty(v)) merged[k] = v; });
-    return finalize(merged);
-  } catch (e) {
-    if (e.name === "AbortError") throw e;
-    return c;
+  // V5 already provides the complete country record.
+  // No legacy API request is necessary.
+  if (signal?.aborted) {
+    throw new DOMException("Aborted", "AbortError");
   }
+
+  return c;
 }
 
 /* ---------- search ---------- */
+// export async function apiSearchCountries(query, signal) {
+//   const q = (query || "").trim();
+//   if (!q) return [];
+//   if (V5_KEY) {
+//     try {
+//       const json = await fetchJson(`${V5}/names.common/${encodeURIComponent(q.toLowerCase())}`, { headers: v5Headers(), signal });
+//       const objs = json?.data?.objects;
+//       const list = Array.isArray(objs) ? objs.map(normalizeCountry).filter(Boolean) : [];
+//       if (list.length) return list;
+//     } catch (e) {
+//       if (e.name === "AbortError") throw e;
+//       // 401/403/404/429/network: fall back to the public v3.1 endpoint below
+//     }
+//   }
+//   try {
+//     const json = await fetchJson(`${V31}/name/${encodeURIComponent(q)}`, { signal });
+//     return json.map(normalizeCountry).filter(Boolean);
+//   } catch (e) {
+//     if (e.status === 404) return [];
+//     throw e;
+//   }
+// }
 export async function apiSearchCountries(query, signal) {
   const q = (query || "").trim();
+
   if (!q) return [];
-  if (V5_KEY) {
-    try {
-      const json = await fetchJson(`${V5}/names.common/${encodeURIComponent(q.toLowerCase())}`, { headers: v5Headers(), signal });
-      const objs = json?.data?.objects;
-      const list = Array.isArray(objs) ? objs.map(normalizeCountry).filter(Boolean) : [];
-      if (list.length) return list;
-    } catch (e) {
-      if (e.name === "AbortError") throw e;
-      // 401/403/404/429/network: fall back to the public v3.1 endpoint below
+
+  const json = await fetchJson(
+    `${V5}/name?q=${encodeURIComponent(q)}&limit=25`,
+    {
+      headers: v5Headers(),
+      signal,
     }
-  }
-  try {
-    const json = await fetchJson(`${V31}/name/${encodeURIComponent(q)}`, { signal });
-    return json.map(normalizeCountry).filter(Boolean);
-  } catch (e) {
-    if (e.status === 404) return [];
-    throw e;
-  }
+  );
+
+  const objects = json?.data?.objects || [];
+
+  return objects
+    .map(normalizeCountry)
+    .filter(Boolean);
 }
+
+
 
 export function rankCountries(list, query) {
   const q = (query || "").trim().toLowerCase();
@@ -156,28 +198,81 @@ export function rankCountries(list, query) {
   return [...list].sort((a, b) => score(a) - score(b) || (b.population || 0) - (a.population || 0));
 }
 
+
+// export async function fetchCountryByCode(code, signal) {
+//   const cc = (code || "").trim();
+//   if (!cc) return null;
+//   if (V5_KEY) {
+//     try {
+//       const prop = cc.length === 3 ? "codes.alpha_3" : "codes.alpha_2";
+//       const json = await fetchJson(`${V5}/${prop}/${cc.toLowerCase()}`, { headers: v5Headers(), signal });
+//       const obj = json?.data?.objects?.[0];
+//       if (obj) return normalizeCountry(obj);
+//     } catch (e) {
+//       if (e.name === "AbortError") throw e;
+//     }
+//   }
+//   const json = await fetchJson(`${V31}/alpha/${cc}`, { signal });
+//   return normalizeCountry(Array.isArray(json) ? json[0] : json);
+// }
 export async function fetchCountryByCode(code, signal) {
-  const cc = (code || "").trim();
+  const cc = (code || "").trim().toUpperCase();
+
   if (!cc) return null;
-  if (V5_KEY) {
-    try {
-      const prop = cc.length === 3 ? "codes.alpha_3" : "codes.alpha_2";
-      const json = await fetchJson(`${V5}/${prop}/${cc.toLowerCase()}`, { headers: v5Headers(), signal });
-      const obj = json?.data?.objects?.[0];
-      if (obj) return normalizeCountry(obj);
-    } catch (e) {
-      if (e.name === "AbortError") throw e;
+
+  const prop =
+    cc.length === 3 ? "codes.alpha_3" : "codes.alpha_2";
+
+  const json = await fetchJson(
+    `${V5}/${prop}/${encodeURIComponent(cc)}`,
+    {
+      headers: v5Headers(),
+      signal,
     }
-  }
-  const json = await fetchJson(`${V31}/alpha/${cc}`, { signal });
-  return normalizeCountry(Array.isArray(json) ? json[0] : json);
+  );
+
+  const obj = json?.data?.objects?.[0];
+
+  return obj ? normalizeCountry(obj) : null;
 }
 
+// export async function fetchBorders(codes, signal) {
+//   if (!codes?.length) return [];
+//   const json = await fetchJson(`${V31}/alpha?codes=${codes.join(",")}&fields=name,cca3,flags`, { signal });
+//   return json.map((c) => ({ cca3: c.cca3, name: c.name?.common, flag: c.flags?.png })).sort((a, b) => a.name.localeCompare(b.name));
+// }
 export async function fetchBorders(codes, signal) {
   if (!codes?.length) return [];
-  const json = await fetchJson(`${V31}/alpha?codes=${codes.join(",")}&fields=name,cca3,flags`, { signal });
-  return json.map((c) => ({ cca3: c.cca3, name: c.name?.common, flag: c.flags?.png })).sort((a, b) => a.name.localeCompare(b.name));
+
+  const uniqueCodes = [...new Set(codes)].filter(Boolean);
+
+  const results = await Promise.all(
+    uniqueCodes.map(async (code) => {
+      try {
+        const country = await fetchCountryByCode(code, signal);
+
+        if (!country) return null;
+
+        return {
+          cca3: country.cca3,
+          name: country.name,
+          flag: country.flagPng,
+        };
+      } catch (error) {
+        if (error.name === "AbortError") throw error;
+
+        console.error(`Failed to fetch border country ${code}:`, error);
+        return null;
+      }
+    })
+  );
+
+  return results
+    .filter(Boolean)
+    .sort((a, b) => a.name.localeCompare(b.name));
 }
+
+
 
 /* ---------- reverse geocoding (map click / "detect me") ---------- */
 export async function reverseGeocode(lat, lng, signal) {
