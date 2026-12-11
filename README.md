@@ -6,7 +6,7 @@
 
 ## 🚀 Live Demo
 
-👉 https://worldsense.vercel.app
+👉 https://worldsense.netlify.app
 
 ---
 
